@@ -1,21 +1,27 @@
 export interface CardProps {
   title: string;
-  location: string;
-  price: string;
-  rating: number;
-  reviews: string[];
-  imageUrl: string;
-  iconsUrl: string[];
+  description?: string;
+  imageUrl?: string;
+  children?: React.ReactNode;
+}
+export interface PillProps {
+  title: string;
+  styles?: string;
+}
+export interface Address {
+  state: string;
+  city: string;
+  country: string;
 }
 
-export interface ButtonProps {
-  label: string;
-  onClick?: () => void;
-  type?: "button" | "submit" | "reset";
-  className?: string;
+export interface Offers {
+  bed: number;
+  shower: number;
+  occupants: string;
 }
 
 export interface PropertyProps {
+  id: string;
   name: string;
   address: {
     state: string;
@@ -25,22 +31,61 @@ export interface PropertyProps {
   rating: number;
   category: string[];
   price: number;
-  offers: {
-    bed: string;
-    shower: string;
-    occupants: string;
-  };
-  image: string[];
-  discount: string;
-  description: string | string[];
-  iconsUrl?: string[];
+  offers:  Offers;
+  image: string;
+  discount: number;
+  description: string;
 }
+
+
+
 export interface PropertyCardProps {
-  title: string;
-  location: string;
-  price: string;
+  data: PropertyProps;
+  property: PropertyProps;
+}
+
+
+export interface PropertyGridProps {
+  data: PropertyProps &  {
+    offers: {
+      bed: number;
+      shower: number;
+      occupants: string;
+    };
+
+  };
+}
+
+export interface PropertySmallScreenProps {
+  property: PropertyProps;
+}
+
+export interface SearchProps {
+  mobile?: boolean; 
+}
+export interface Review {
+  id: string;
+  name: string;
+  avatar: string;
+  work?: string;
+  date: string;
+  place?: string;
+  comment: string;
   rating: number;
-  reviews: string[];
-  imageUrl: string;
-  iconsUrl: string[];
+}
+
+export interface ReviewSectionProps {
+  reviews: Review[];
+  rating: number;
+}
+
+export interface OrderSummaryProps {
+  bookingDetails: {
+    propertyName: string;
+    price: number;
+    bookingFee: number;
+    totalNights: number;
+    startDate: string;
+  };
+  hideImageOnDesktop?: boolean; 
 }

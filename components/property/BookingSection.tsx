@@ -1,102 +1,60 @@
-import React from "react";
+import React from 'react'
+import { useRouter } from 'next/router';
+import { useState } from 'react'
 
-interface BookingSectionProps {
-  price: number;
-}
+const BookingSection: React.FC<{ price: number }> = ({ price }) => {
+  const router = useRouter()
+  const [isLoading, setIsLoading] = useState(false);
 
-const BookingSection: React.FC<BookingSectionProps> = ({ price }) => {
-  const nights = 7;
-  const weeklyDiscount = 88;
-  const serviceFee = 33;
-  const subtotal = price * nights;
-  const total = subtotal - weeklyDiscount + serviceFee;
+  const handleReserveClick = () => {
+  setIsLoading(true);
+  router.push('/booking').then(() => setIsLoading(false));
+  };
 
   return (
-    <div className="bg-white p-6 border border-gray-100 rounded-2xl shadow-lg w-full max-w-md font-extrabold">
-      {/* Price per night */}
-      <div className="mb-4">
-        <span className="text-2xl font-semibold">
-          ${price.toLocaleString()}
-        </span>
-        <span className="text-gray-400 text-lg font-normal">/night</span>
+    <div className="bg-white p-6 pl-6 shadow-md w-full rounded-lg">
+      <h3 className="text-xl font-semibold pb-1.5 border-b border-gray-300">
+        ${price}
+        <span className="text-gray-500 text-sm ">/night</span>
+      </h3>
+      <div className="mt-2 pb-0 text-xs">
+        <label className="font-bold">Check-in</label>
+        <input type="date" className="border border-gray-400 p-2 w-full mt-2" />
       </div>
-      <hr className="mb-4" />
-
-      {/* Date inputs */}
-      <div className="mb-4">
-        <label className="block text-sm font-bold text-gray-700 mb-1">
-          Check in
-        </label>
-        <div className="relative mb-3">
-          <input
-            type="text"
-            placeholder="DD/MM/YY"
-            className="border border-gray-200 rounded-md p-3 w-full text-sm focus:outline-none focus:ring-2 focus:ring-[#34967C]"
-            readOnly
-          />
-          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
-              <path
-                stroke="#BDBDBD"
-                strokeWidth="2"
-                d="M7 4v2m10-2v2M3 9.5A2.5 2.5 0 0 1 5.5 7h13A2.5 2.5 0 0 1 21 9.5v8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-8ZM3 9.5V8m18 1.5V8"
-              />
-            </svg>
-          </span>
-        </div>
-        <label className="block text-sm font-bold text-gray-700 mb-1">
-          Check out
-        </label>
-        <div className="relative">
-          <input
-            type="text"
-            placeholder="DD/MM/YY"
-            className="border border-gray-200 rounded-md p-3 w-full text-sm focus:outline-none focus:ring-2 focus:ring-[#34967C]"
-            readOnly
-          />
-          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
-              <path
-                stroke="#BDBDBD"
-                strokeWidth="2"
-                d="M7 4v2m10-2v2M3 9.5A2.5 2.5 0 0 1 5.5 7h13A2.5 2.5 0 0 1 21 9.5v8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-8ZM3 9.5V8m18 1.5V8"
-              />
-            </svg>
-          </span>
-        </div>
-      </div>
-
-      {/* Price breakdown */}
-      <div className="space-y-2 mb-4">
-        <div className="flex justify-between text-base">
-          <span className="text-gray-700">
-            ${price} x {nights} nights
-          </span>
-          <span className="font-semibold">${subtotal}</span>
-        </div>
-        <div className="flex justify-between text-base">
-          <span className="text-gray-700">Weekly discounts</span>
-          <span className="text-[#34967C] font-semibold">
-            -${weeklyDiscount}
-          </span>
-        </div>
-        <div className="flex justify-between text-base">
-          <span className="text-gray-700">Service fee</span>
-          <span className="font-semibold">${serviceFee}</span>
-        </div>
+      <div className="mt-4 text-xs">
+        <label className="font-bold">Check-out</label>
+        <input type="date" className="border border-gray-400 p-2 w-full mt-2" />
       </div>
 
       {/* Total payment */}
-      <div className="flex justify-between items-center border-t border-gray-200 pt-4 mb-4">
-        <span className="text-gray-500 text-base font-medium">
-          Total payment
-        </span>
-        <span className="text-[#34967C] text-lg font-semibold">${total}</span>
+      <div className="mt-6 text-gray-500">
+        <p className="text-xs justify-between font-bold mb-3">
+          $3200 x 7 nights
+          <span className="text-black font-bold pl-37">$22400</span>
+        </p>
+        <p className="text-xs justify-between font-bold mb-3">
+          Weekly discounts<span className="text-black font-bold pl-40">$0</span>
+        </p>
+        <p className="text-xs justify-between font-bold mb-5">
+          Service fee <span className="text-black font-bold pl-48">$0</span>
+        </p>
+        <p className="flex border-t border-gray-300 text-xs text-gray-500 font-bold pt-1.5">
+          Total payment:{" "}
+          <span className="pl-40 space-x-4 text-teal-600">
+            <strong>${price * 7}</strong>
+          </span>
+        </p>
       </div>
 
       {/* Reserve button */}
-      <button className="w-full bg-[#34967C] hover:bg-[#28745F] text-white py-3 px-4 rounded-xl font-medium text-lg transition-colors">
-        Reserve now
+      <button
+        onClick={handleReserveClick}
+        disabled={isLoading}
+        className={`mt-4 bg-teal-600 text-white text-xs py-2 px-4 w-full rounded-md hover:bg-teal-500 ${
+          isLoading ? "opacity-75 cursor-not-allowed" : ""
+        }`}
+      >
+        {isLoading ? "Processing..." : "Reserve now"}
       </button>
     </div>
   );

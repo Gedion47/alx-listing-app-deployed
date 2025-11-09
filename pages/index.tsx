@@ -1,35 +1,28 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
-import PropertyCard from "@/components/property/PropertyCard"; // Assume this component exists
+import React from "react";
+import Header from "@/components/layout/Header";
+import Hero from "../components/layout/Hero";
+import Nav from "@/components/layout/Nav";
+import Footer from "@/components/layout/Footer";
+import Listings from "@/components/layout/Listings"
 
-export default function Home() {
-  const [properties, setProperties] = useState([]);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchProperties = async () => {
-      try {
-        const response = await axios.get("/api/properties");
-        setProperties(response.data);
-      } catch (error) {
-        console.error("Error fetching properties:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
 
-    fetchProperties();
-  }, []);
 
-  if (loading) {
-    return <p>Loading...</p>;
-  }
-
+export default function Layout() {
   return (
-    <div className="grid grid-cols-3 gap-4">
-      {properties.map((property) => (
-        <PropertyCard key={property.id} property={property} />
-      ))}
+    <div className="min-h-screen">
+      <Header />
+      <main className="pt-4">
+        <Nav />
+        <div className="">
+        <Hero />
+        </div>
+        <div className="sm:px-4 md:px-0 sm:items center">
+        <Listings />
+        </div>
+      </main>
+      {/*<BookingSection price={0}/>*/}
+      <Footer />
     </div>
   );
 }

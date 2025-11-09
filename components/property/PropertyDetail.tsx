@@ -1,165 +1,178 @@
+import Header from "@/components/layout/Header";
+import { useRouter } from "next/router";
 import { PropertyProps } from "@/interfaces/index";
 import Image from "next/image";
-import Button from "../layout/Button";
-import BookingSection from "./BookingSection";
-import ReviewSection from "./ReviewSection";
-//import { FaLocationDot } from "react-icons/fa6";
-const PropertyDetail: React.FC<{ property: PropertyProps }> = ({
-  property,
-}) => {
-  // Sample reviews data (replace with real data as needed)
-  const reviews = [
-    {
-      avatar: "/assets/Icons/profile 1.svg",
-      name: "Jane Doe",
-      rating: 5,
-      comment:
-        "Amazing place! Super clean and the host was very helpful. Would definitely stay again!",
+import Footer from "@/components/layout/Footer";
+import PropertyGrid from "../common/PropertyGrid";
+import Tab from "@/components/common/tab";
+import BookingSection from "@/components/property/BookingSection";
+import React from "react";
+
+
+const PropertyDetail: React.FC<{ property: PropertyProps }> = ({ property }) => {
+   const router = useRouter();
+   // eslint-disable-next-line @typescript-eslint/no-unused-vars
+   const isActive = router.pathname === '/';
+  const cleanedProperty = {
+    ...property,
+    offers: {
+      bed: Number(property.offers.bed),
+      shower: Number(property.offers.shower),
+      occupants:(property.offers.occupants),
     },
-    {
-      avatar: "/assets/Icons/profile 2.svg",
-      name: "John Smith",
-      rating: 4,
-      comment:
-        "Great location and amenities. The only downside was a bit of noise at night.",
-    },
-  ];
+  };
+
   return (
-    <div className="container mx-auto p-6">
-      <h1 className="text-4xl font-extrabold">{property.name}</h1>
-      <div className="flex justify-between items-center">
-        <div className="flex items-center space-x-2 mt-2">
-          <Image
-            src="/assets/Icons/Star 2.svg"
-            alt="Star rating"
-            width={20}
-            height={20}
-            className="star-icon"
-          />
-          <span className="text-black font-semibold">{property.rating}</span>
-          {/* <FaLocationDot className="text-red-500" size={20} /> */}
-          <span>
-            {property.address.city}, {property.address.country}
-          </span>
-        </div>
-        <div className="flex justify-between space-x-2">
-          <Button className="bg-white" label="Save"></Button>
-          <Button className="bg-white" label="Share"></Button>
-        </div>
-      </div>
+    <>
+      <Header />
+      <div className="container mx-auto px-4 sm:px-6 py-6 overflow-x-hidden text-sm">
+        {/* Title */}
+        <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-2 hidden sm:block">
+          {property.name}
+        </h1>
 
-      {/* Image Grid */}
-      <div className=" image-Container grid grid-cols-2 gap-4 mt-4">
-        <Image
-          src={property.image[0]}
-          alt={property.name}
-          width={800}
-          height={384}
-          className="col-span-1 rounded-l-2xl"
-        />
-        <div className="grid grid-cols-2 gap-1">
-          <Image
-            src={property.image[1]}
-            alt={property.name}
-            width={800}
-            height={384}
-            className="col-span-2 w-full h-75 object-cover rounded-r-2xl"
-          />
-          <div className="col-span-2 flex space-x-4 mt-2 w-full h-fit">
+        {/* Rating and Location */}
+        <div className="hidden sm:flex flex-wrap items-center justify-between gap-2 text-sm mb-4">
+          <div className="flex items-center gap-4 flex-wrap">
+            <span className="text-black">
+              ⭐ {property.rating} (376 reviews)
+            </span>
+
+            <span className="text-black flex items-center">
+              <Image
+                src="/assets/icons/Bold/Map & Location/Map Point.png"
+                alt="Location"
+                width={16}
+                height={16}
+                className="inline-block mr-1"
+              />
+              {property.address.city}, {property.address.country}
+            </span>
+
+            <span className="text-black flex items-center">
+              <Image
+                src="/assets/icons/profile 1.png"
+                alt="Host"
+                width={16}
+                height={16}
+                className="inline-block ml-2 mr-1"
+              />
+              Mainstream
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="flex items-center px-2 py-1 border border-gray-300 rounded-full">
+              <Image
+                src="/assets/icons/Fav.png"
+                alt="save"
+                width={15}
+                height={15}
+                className="inline-block mr-2"
+              />
+              <p>Save</p>
+            </span>
+
+            <span className="flex items-center px-2 py-1 border border-gray-300 rounded-full">
+              <Image
+                src="/assets/icons/Share.png"
+                alt="share"
+                width={13}
+                height={13}
+                className="inline-block mr-2"
+              />
+              <p>Share</p>
+            </span>
+          </div>
+        </div>
+
+        {/* Mobile view */}
+        <div className="flex sm:hidden items-center justify-between mb-4">
+          <button
+            onClick={() => router.back()}
+            className="flex items-center px-2 py-1"
+            aria-label="Go back"
+          >
             <Image
-              src={property.image[2]}
-              alt={property.name}
-              width={800}
-              height={384}
-              className="w-full h-56.5 object-cover"
+              src="/assets/icons/Linear/Arrows/Arrow Left.png"
+              alt="Return"
+              width={15}
+              height={15}
+              className="inline-block mr-2"
+            />
+            <p>Return</p>
+          </button>
+
+          <div className="flex items-center gap-2 pr-4">
+            <Image
+              src="/assets/icons/Fav.png"
+              alt="save"
+              width={15}
+              height={15}
+              className="mr-6"
             />
             <Image
-              src={property.image[3]}
-              alt={property.name}
-              width={800}
-              height={384}
-              className="w-full h-56.5 object-cover rounded-r-2xl"
+              src="/assets/icons/Share.png"
+              alt="share"
+              width={13}
+              height={13}
             />
           </div>
         </div>
-      </div>
 
-      {/* Amenities under image grid */}
-      {property.iconsUrl && (
-        <>
-          <div className="flex space-x-4">
-            {property.iconsUrl.map((icon) => (
-              <div
-                key={icon}
-                className="amenities-container flex space-x-3 border-2 p-2 rounded-4xl border-gray-200 my-4"
-              >
-                <Image
-                  src={icon}
-                  alt=""
-                  width={24}
-                  height={24}
-                  className="amenity-icon"
-                />
-                <span className="amenity-value text-sm text-gray-500">
-                  {icon.includes("bed") && "4 Beds"}
-                  {icon.includes("bathtub") && "2 Bathrooms"}
-                  {icon.includes("people") && "2-4 Guests"}
-                </span>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-      <div className="Description and booking container mb-5 flex space-x-10">
-        <div className="Tab container mb-5">
-          <hr className="mt-5 opacity-10 w-4xl mb-8" />
-          {/* Description */}
-          <div className="flex space-x-10 mt-4">
-            <h1
-              className="text-2sm font-semibold opacity-25 hover:text-[#60bea5] hover:opacity-100 hover:cursor-pointer hover:underline 
-          hover:border-b-4 border-[#60bea5]  transition-all"
-            >
-              Description
-            </h1>
-            <h1 className="text-2sm font-semibold opacity-25 hover:text-[#60bea5] hover:opacity-100 hover:cursor-pointer hover:underline transition-all">
-              What We offer
-            </h1>
-            <h1 className="text-2sm font-semibold opacity-25 hover:text-[#60bea5] hover:opacity-100 hover:cursor-pointer hover:underline transition-all">
-              Reviews
-            </h1>
-            <h1 className="text-2sm font-semibold opacity-25 hover:text-[#60bea5] hover:opacity-100 hover:cursor-pointer hover:underline transition-all">
-              About host
-            </h1>
-          </div>
-          <hr className="mt-2 opacity-10 w-4xl mb-8" />
-          <p className="mb-8 font-[600]">{property.description[0]}</p>
-          <p className="font-black">{property.description[1]}</p>
-          <p className="font-semibold">{property.description[2]}</p>
-          <p className="font-semibold">{property.description[3]}</p>
-          <p className="font-semibold">{property.description[4]}</p>
+        {/* Property Image Grid */}
+        <PropertyGrid data={cleanedProperty} />
 
-          <h1 className="text-[#60bea5] text-2sm font-semibold hover:cursor-pointer transition-all">
-            Read more
-          </h1>
-          <hr className="mt-8 opacity-10 w-4xl mb-8" />
+        {/*Rating location on small screens */}
+        <div className="container mx-auto px-4 sm:px-6 py-6 overflow-x-hidden text-sm block lg:hidden md:hidden">
+          {/* Name of property */}
+          <h1 className="text-2xl font-bold mb-2">{property.name}</h1>
+
+          {/* Rating and Location */}
+          <div className="flex flex-wrap items-center gap-2 text-xs mb-0">
+            <span className="text-black">
+              ⭐ {property.rating} (376 reviews)
+            </span>
+
+            <span className="text-black items-center">
+              <Image
+                src="/assets/icons/Bold/Map & Location/Map Point.png"
+                alt="Location"
+                width={16}
+                height={16}
+                className="inline-block mr-1"
+              />
+              {property.address.city}, {property.address.country}
+            </span>
+
+            <span className="text-black items-center">
+              <Image
+                src="/assets/icons/profile 1.png"
+                alt="Host"
+                width={16}
+                height={16}
+                className="inline-block ml-2 mr-1"
+              />
+              Mainstream
+            </span>
+          </div>
         </div>
-        <BookingSection price={property.price} />
-      </div>
 
-      {/* Amenities */}
-      <div className="mt-4">
-        <h2 className="text-2xl font-semibold">What this place offers</h2>
-        <ul className="flex flex-wrap space-x-4">
-          {property.category.map((amenity, index) => (
-            <li key={index} className="bg-gray-200 p-2 rounded-md">
-              {amenity}
-            </li>
-          ))}
-        </ul>
+        {/* Tabs + Booking Section */}
+        <div className="flex flex-col lg:flex-row gap-6 mt-2 sm:mt-0">
+          {/* Tabs Content */}
+          <div className="w-full lg:w-2/3">
+            <Tab property={property}/>
+          </div>
+
+          {/* Sticky Booking Card */}
+          <div className="w-full lg:w-1/3 lg:sticky lg:top-24">
+            <BookingSection price={property.price} />
+          </div>
+        </div>
       </div>
-      {/* Reviews Section at the very bottom */}
-      <ReviewSection reviews={reviews} />
-    </div>
+      <Footer />
+    </>
   );
 };
 

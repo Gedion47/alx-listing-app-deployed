@@ -1,26 +1,33 @@
-const OrderSummary: React.FC<{ bookingDetails: any }> = ({
+import React from 'react'
+import Image from 'next/image';
+
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const OrderSummary: React.FC<{ bookingDetails: any, hideImageOnDesktop?: boolean; }> = ({
   bookingDetails,
 }) => (
-  <div className="bg-white p-6 shadow-md rounded-lg">
+  <div className="bg-white p-6 pr-4 shadow-sm rounded-lg w-full h-[650px] md:items-center">
     <h2 className="text-xl font-semibold">Review Order Details</h2>
-    <div className="flex items-center mt-4">
-      <img
-        src="https://example.com/property.jpg"
+    <div className="flex items-center w-full mt-4 pl-2">
+      <Image
+        src="/assets/Images/image 19.png"
         alt="Property"
-        className="w-32 h-32 object-cover rounded-md"
+        width={420}
+        height = {400}
+        className="object-cover rounded-lg"
       />
-      <div className="ml-4">
+    </div>
+    <div className="p-2">
         <h3 className="text-lg font-semibold">{bookingDetails.propertyName}</h3>
-        <p className="text-sm text-gray-500">4.76 (345 reviews)</p>
+        <p className="text-sm text-gray-500">⭐ 4.76 (345 reviews)</p>
         <p className="text-sm text-gray-500">
           {bookingDetails.startDate} • {bookingDetails.totalNights} Nights
         </p>
       </div>
-    </div>
 
     {/* Price Breakdown */}
-    <div className="mt-6">
-      <div className="flex justify-between">
+    <div className="mt-6 pl-2 md:">
+      <div className="flex justify-between mb-2">
         <p>Booking Fee</p>
         <p>${bookingDetails.bookingFee}</p>
       </div>
@@ -28,7 +35,7 @@ const OrderSummary: React.FC<{ bookingDetails: any }> = ({
         <p>Subtotal</p>
         <p>${bookingDetails.price}</p>
       </div>
-      <div className="flex justify-between mt-2 font-semibold">
+      <div className="flex justify-between mt-6 font-bold">
         <p>Grand Total</p>
         <p>${bookingDetails.bookingFee + bookingDetails.price}</p>
       </div>

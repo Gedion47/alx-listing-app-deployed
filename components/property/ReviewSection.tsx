@@ -1,94 +1,100 @@
-import axios from "axios";
 import { useState, useEffect } from "react";
-
-interface Review {
-  id: string;
-  avatar: string;
-  name: string;
-  rating: number;
-  comment: string;
-  date?: string;
-}
+import Image from "next/image";
+import { myReviewArray } from "@/constants";
 
 interface ReviewSectionProps {
   propertyId: string;
 }
 
 const ReviewSection: React.FC<ReviewSectionProps> = ({ propertyId }) => {
-  const [reviews, setReviews] = useState<Review[]>([]);
-  const [loading, setLoading] = useState(true);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [reviews, setReviews] = useState(myReviewArray);
+  const [loading, setLoading] = useState(false); // Set to false since we're using local data
   const [error, setError] = useState<string | null>(null);
+  const [averageRating, setAverageRating] = useState(0);
 
   useEffect(() => {
-    const fetchReviews = async () => {
-      setLoading(true);
-      setError(null);
+    // Simulate loading if needed
+    setLoading(true);
+
+    // Small delay to mimic API fetch
+    const timer = setTimeout(() => {
       try {
-        const response = await axios.get(
-          `/api/properties/${propertyId}/reviews`
-        );
-        setReviews(response.data);
+        // Calculate average rating
+        const avg =
+          myReviewArray.reduce((sum, review) => sum + review.rating, 0) /
+          myReviewArray.length;
+        setAverageRating(parseFloat(avg.toFixed(1)));
+
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
       } catch (err) {
-        setError("Error fetching reviews.");
+        setError("Error displaying reviews");
       } finally {
         setLoading(false);
       }
-    };
-    fetchReviews();
+    }, 300); // Small delay for realism
+
+    return () => clearTimeout(timer);
   }, [propertyId]);
 
   if (loading) {
     return (
-      <div className="mt-8">
-        <p className="text-gray-500">Loading reviews...</p>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-3">
+        <h3 className="text-sm font-semibold col-span-2 mb-1">
+          ⭐ Loading reviews...
+        </h3>
+        <div className="col-span-2 text-center py-4">Loading...</div>
       </div>
     );
   }
+
   if (error) {
     return (
-      <div className="mt-8">
-        <p className="text-red-500">{error}</p>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-3">
+        <h3 className="text-sm font-semibold col-span-2 mb-1">
+          ⭐ {averageRating} ({reviews.length} reviews)
+        </h3>
+        <div className="col-span-2 text-red-500 text-sm">{error}</div>
       </div>
     );
   }
 
   return (
-    <div className="mt-8">
-      <h3 className="text-2xl font-semibold mb-4">Reviews</h3>
-      {reviews.length === 0 ? (
-        <p className="text-gray-500">No reviews yet.</p>
-      ) : (
-        <div className="grid gap-6">
-          {reviews.map((review) => (
-            <div key={review.id} className="border-b pb-4 mb-4">
-              <div className="flex items-center">
-                <img
-                  src={review.avatar}
-                  alt={review.name}
-                  className="w-12 h-12 rounded-full mr-4 border"
-                />
-                <div>
-                  <p className="font-bold text-lg">{review.name}</p>
-                  <div className="flex items-center gap-2">
-                    <span className="text-yellow-500">
-                      {Array.from({ length: 5 }, (_, i) => (
-                        <span key={i}>{i < review.rating ? "★" : "☆"}</span>
-                      ))}
-                    </span>
-                    <span className="text-sm text-gray-600">
-                      {review.rating} / 5
-                    </span>
-                    {review.date && (
-                      <span className="text-xs text-gray-400 ml-2">
-                        {new Date(review.date).toLocaleDateString()}
-                      </span>
-                    )}
-                  </div>
-                </div>
+    <div className="grid grid-cols-2 gap-x-6 gap-y-3">
+      <h3 className="text-sm font-semibold col-span-2 mb-1">
+        ⭐ {averageRating} ({reviews.length} reviews)
+      </h3>
+
+      {reviews.length > 0 ? (
+        reviews.map((review, index) => (
+          <div key={index} className="text-xs pr-4">
+            <div className="flex items-start gap-1.5">
+              <Image
+                src={review.avatar}
+                alt={review.name}
+                width={28}
+                height={28}
+                className="rounded-full"
+              />
+              <div>
+                <p className="font-bold leading-none">{review.name}</p>
+                <p className="text-gray-500 text-[0.65rem] leading-none mt-2">
+                  {review.work}
+                </p>
               </div>
-              <p className="mt-2 text-gray-700 italic">"{review.comment}"</p>
             </div>
-          ))}
+            <div className="mt-0.5 text-gray-500 text-xs">
+              {review.date}
+              {review.place && <span className="ml-1">{review.place}</span>}
+            </div>
+            <p className="mt-1 text-black text-sm font-semibold leading-snug">
+              {review.comment}
+            </p>
+          </div>
+        ))
+      ) : (
+        <div className="col-span-2 text-gray-500 text-sm">
+          No reviews yet. Be the first to review!
         </div>
       )}
     </div>

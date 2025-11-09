@@ -1,30 +1,23 @@
-@import url("https://fonts.googleapis.com/css2?family=Quicksand&display=swap");
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-/* Disabled dark mode styles by commenting out the media query */
-/*
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.profile-dropdown {
+  transition: all 0.3s ease;
 }
-*/
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Quicksand", Arial, Helvetica, sans-serif;
+  font-family: "Quicksand", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.scroll-container {
+  scrollbar-width: thin;
+  scrollbar-color: #e2e8f0 transparent;
 }
